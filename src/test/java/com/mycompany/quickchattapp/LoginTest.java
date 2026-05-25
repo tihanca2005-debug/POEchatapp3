@@ -39,7 +39,7 @@ public class LoginTest {
     @Test
     public void testCheckCellphoneNumber() {
         System.out.println("checkCellphoneNumber");
-        String cellphoneNumber = "";
+        String cellphoneNumber = "011245";
         Login instance = new Login();
         boolean expResult = false;
         boolean result = instance.checkCellphoneNumber(cellphoneNumber);
