@@ -49,7 +49,7 @@ public class MessageTest {
     public void testGetMessageID() {
         System.out.println("getMessageID");
         Message instance = new Message();
-        String expResult = "";
+        String expResult = "1234";
         String result = instance.getMessageID();
         assertEquals(expResult, result);
 
