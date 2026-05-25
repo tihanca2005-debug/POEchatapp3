@@ -36,7 +36,7 @@ public class MessageTest {
     @Test
     public void testSetMessage() {
         System.out.println("setMessage");
-        String message = "";
+        String message = "hello";
         Message instance = new Message();
         instance.setMessage(message);
         
