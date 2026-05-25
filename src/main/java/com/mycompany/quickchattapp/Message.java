@@ -57,6 +57,11 @@ class Message {
     public String getRecipient(){
         return messageRecipient;
     }
+    public void setRecipient(){
+        this.messageRecipient = messageRecipient;
+    }
+ 
+    
     //Get message text
     public String getMessage(){
         return message;
