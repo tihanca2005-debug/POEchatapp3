@@ -39,7 +39,7 @@ public class MessageTest {
         String message = "hello";
         Message instance = new Message();
         instance.setMessage(message);
-        
+        assertEquals(message, instance.getMessage());
     }
 
     /**
@@ -49,6 +49,7 @@ public class MessageTest {
     public void testGetMessageID() {
         System.out.println("getMessageID");
         Message instance = new Message();
+        instance.setMessageID("1234");
         String expResult = "1234";
         String result = instance.getMessageID();
         assertEquals(expResult, result);
@@ -88,7 +89,7 @@ public class MessageTest {
     public void testGetMessage() {
         System.out.println("getMessage");
         Message instance = new Message();
-        String expResult = "";
+        String expResult = "1234";
         String result = instance.getMessage();
         assertEquals(expResult, result);
        
@@ -125,7 +126,7 @@ public class MessageTest {
     public void testCheckRecipientCell() {
         System.out.println("checkRecipientCell");
         Message instance = new Message();
-        String expResult = "";
+        String expResult = "0751234689";
         String result = instance.checkRecipientCell();
         assertEquals(expResult, result);
       

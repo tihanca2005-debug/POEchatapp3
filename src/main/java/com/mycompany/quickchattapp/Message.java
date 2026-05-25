@@ -41,6 +41,10 @@ class Message {
     public String getMessageID(){
         return messageID;
     }
+    public void setMessageID(String messageID){
+      this.messageID = messageID;  
+        
+    }
     //Get message hash
     public String getMessageHash(){
         return messageHash;
