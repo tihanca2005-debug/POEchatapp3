@@ -49,6 +49,10 @@ class Message {
     public String getMessageHash(){
         return messageHash;
     }
+    public void setMessageHash(){
+        this.messageHash = messageHash;
+    }
+    
     //Get recipient
     public String getRecipient(){
         return messageRecipient;
