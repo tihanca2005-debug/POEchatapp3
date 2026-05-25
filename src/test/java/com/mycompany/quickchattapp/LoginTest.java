@@ -67,13 +67,13 @@ public class LoginTest {
     @Test
     public void testRegisterUser() {
         System.out.println("registerUser");
-        String name = "";
-        String surname = "";
-        String username = "";
-        String password = "";
-        String cellphoneNumber = "";
+        String name = "Zanele";
+        String surname = "Leeu";
+        String username = "Lee_u";
+        String password = "Zanele00*";
+        String cellphoneNumber = "0712345689";
         Login instance = new Login();
-        String expResult = "";
+        String expResult = "User successfully registered.";
         String result = instance.registerUser(name, surname, username, password, cellphoneNumber);
         assertEquals(expResult, result);
       
