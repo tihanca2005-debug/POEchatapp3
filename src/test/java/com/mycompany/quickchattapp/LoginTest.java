@@ -25,7 +25,7 @@ public class LoginTest {
     @Test
     public void testCheckuserName() {
         System.out.println("checkuserName");
-        String username = "";
+        String username = "leeuz";
         Login instance = new Login();
         boolean expResult = false;
         boolean result = instance.checkuserName(username);
