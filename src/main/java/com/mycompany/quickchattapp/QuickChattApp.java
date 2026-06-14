@@ -97,36 +97,36 @@ public class QuickChattApp {
      int messageCount=0;
      
      Task task = new Task();
-        boolean running = true;
-       
-        while (running){
-            System.out.println("");
-            System.out.println("");
-            System.out.println("");
-            System.out.println("");
-            System.out.print("");
+        boolean running = true; 
+        
+        while (running) {
+            System.out.println("\n1. Send Messages");
+            System.out.println("2. Show recently sent messages");
+            System.out.println("3. Quit");
+            System.out.println("4. Stored Messages");
+            System.out.print("Choose option: ");
+            int mainChoice = input.nextInt();
+            input.nextLine();
             
-     System.out.println("How many messages do you want to send? ");
-     int messagesToSend = input.nextInt();
-     input.nextLine();
-     
-     
-     //Loop for each message
-     for(int i= 0 ; i < messagesToSend ; i++){
-     System.out.println("Message"+ (messageCount+ 1 )+"---");
-     
-     System.out.println("Enter recipient number(start with +27 or 0):");
-     String messageRecipient = input.nextLine();
-     
-     System.out.println("Enter message(maximum of 250 words): ");
-     String text = input.nextLine();
+            switch (mainChoice) {
+                case 1:
+                    System.out.print("How many messages do you want to send? ");
+                    int messagesToSend = input.nextInt();
+                    input.nextLine();
+                    
+                    // Add Message Feature:  allows user to enter assigned number
+                    for (int i = 0; i < messagesToSend; i++) {
+                        Message newMessage = new Message();
+                        System.out.println("Message " + (task.totalCount + 1) + " ---"); 
+                        System.out.print("Enter recipient number (start with +27 or 0): ");
+                        newMessage.setRecipient(input.nextLine());
+                        System.out.print("Enter message (maximum of 250 words): ");
+                        newMessage.setMessage(input.nextLine());
+    
      
      //message object
-     Message newMessage = new Message();
-     newMessage.setRecipient(messageRecipient);
-     newMessage.setMessage(text);
      newMessage.generateMessageID();
-     newMessage.createHash(messageCount);
+     newMessage.createHash(task.totalCount);
      
      //Display message details
      System.out.println("Message ID : "+newMessage.getMessageID());
@@ -144,24 +144,81 @@ public class QuickChattApp {
      input.nextLine();
      
      //Process choice
-     String result = newMessage.sentMessage(choice);
-     System.out.println(result);
-     
-    if(choice==1){ 
-     messageHandler.addSentMessage(newMessage);
-     newMessage.storeMessage();
-     messageCount++;
- }else if (choice==2){
-        System.out.println("Message deleted");
- }else if(choice==3){
-     newMessage.storeMessage();
-        System.out.println("Message stored");
- }
- } 
-     //Show all sent messages at the end
-     System.out.println("\n---Sent Messages ---");
-     messageHandler.printMessages();
-     System.out.println("Total messages sent:"+messageHandler.returnTotalMessages());
+     System.out.println(newMessage.sentMessage(choice));
+                        
+        // Populate arrays 
+         task.messageID[task.totalCount] = newMessage.getMessageID();
+         task.messageHash[task.totalCount] = newMessage.getMessageHash();
+         task.messageRecipient[task.totalCount] = newMessage.getRecipient();
+                        
+            if (choice == 1) {
+                task.sentMessages[task.sentCount] = newMessage.getMessage();
+                task.sentCount++;
+            } else if (choice == 2) {
+                task.disregardedMessages[task.disregardCount] = newMessage.getMessage();
+                task.disregardCount++;
+            } else if (choice == 3) {
+                task.storedMessages[task.storedCount] = newMessage.getMessage();
+                task.storedCount++;
+                newMessage.storeMessage();
+               }
+                        task.totalCount++;
+                    }
+                    break;
+                case 2:
+                    System.out.println("\n--- Sent Messages ---");
+                    for (int i = 0; i < task.sentCount; i++) {
+                        System.out.println(task.sentMessages[i]);
+                    }
+                    System.out.println("Total messages sent: " + task.sentCount);
+                    break;
+                case 3:
+                    running = false;
+                    break;
+                case 4:
+                    storedMessagesMenu(task, input);
+                    break;
+            }
+        }
+    }
+    
+    // Part 3: Stored Messages Menu – features a-f
+    public static void storedMessagesMenu(Task task, Scanner input) {
+        System.out.println("\n--- Stored Messages Menu ---");
+        System.out.println("a) Display sender and recipient");
+        System.out.println("b) Display longest message");
+        System.out.println("c) Search Message ID");
+        System.out.println("d) Search by recipient");
+        System.out.println("e) Delete by hash");
+        System.out.println("f) Display report");
+        System.out.print("Choose option: ");
+        String choice = input.nextLine();
+        
+        switch (choice) {
+            case "a":
+                for (int i = 0; i < task.storedCount; i++) {
+                    System.out.println("Stored Message: " + task.storedMessages[i]);
+                }
+                break;
+            case "b":
+                System.out.println("Longest message: " + task.findLongestStoredMessage());
+                break;
+            case "c":
+                System.out.print("Enter Message ID: ");
+                System.out.println(task.searchMessageID(input.nextLine()));
+                break;
+            case "d":
+                System.out.print("Enter recipient: ");
+                System.out.println(task.searchByRecipient(input.nextLine()));
+                break;
+            case "e":
+                System.out.print("Enter message hash: ");
+                System.out.println(task.deleteByHash(input.nextLine()));
+                break;
+            case "f":
+                task.displayReport();
+                break;
+        }
     }
 }
- 
+
