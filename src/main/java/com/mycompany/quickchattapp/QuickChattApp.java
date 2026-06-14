@@ -96,9 +96,20 @@ public class QuickChattApp {
      Message messageHandler = new Message();
      int messageCount=0;
      
+     Task task = new Task();
+        boolean running = true;
+       
+        while (running){
+            System.out.println("");
+            System.out.println("");
+            System.out.println("");
+            System.out.println("");
+            System.out.print("");
+            
      System.out.println("How many messages do you want to send? ");
      int messagesToSend = input.nextInt();
      input.nextLine();
+     
      
      //Loop for each message
      for(int i= 0 ; i < messagesToSend ; i++){
@@ -153,3 +164,4 @@ public class QuickChattApp {
      System.out.println("Total messages sent:"+messageHandler.returnTotalMessages());
     }
 }
+ 
