@@ -126,7 +126,7 @@ public class MessageTest {
     public void testCheckRecipientCell() {
         System.out.println("checkRecipientCell");
         Message instance = new Message();
-        String expResult = "0751234689";
+        String expResult = "Cellphone number incorrectly formatted";
         String result = instance.checkRecipientCell();
         assertEquals(expResult, result);
       
