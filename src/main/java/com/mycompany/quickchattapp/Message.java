@@ -82,7 +82,7 @@ class Message {
     }
     //Check if recipient starts with +27 and is 12 characters
     public String checkRecipientCell(){
-        if(messageRecipient!= null && messageRecipient.startsWith("+27")&&messageRecipient.length()==12){
+        if(messageRecipient!= null && messageRecipient.matches("^(\\+27|0)[6-8][0-9]{8}$")) {
             return "Cellphone number successfully captured";
         }else{
             return "Cellphone number incorrectly formatted";
